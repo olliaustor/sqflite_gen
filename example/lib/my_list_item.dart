@@ -1,6 +1,6 @@
 import 'package:example_app/db/tables/test/test_model.dart';
 import 'package:example_app/my_list_item_detail.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MyListItem extends StatelessWidget {
   const MyListItem({
@@ -51,82 +51,63 @@ class MyListItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dismissible(
-        confirmDismiss: (direction) {
-          if (direction != DismissDirection.endToStart) {
-            onUpdate(record.id!);
-            return Future.value(false);
-          } else {
-            return _confirmDelete(context);
-          }
-        },
-        key: ValueKey(record.id),
-        background: Container(
-          color: Colors.green,
-          child: const Align(
-            alignment: Alignment.centerLeft,
-            child: Padding(
-              padding: EdgeInsets.only(left: 10),
-              child: Text(
-                'Update',
-                style: TextStyle(color: Colors.white),
-              ),
-            ),
+      confirmDismiss: (direction) {
+        if (direction != DismissDirection.endToStart) {
+          onUpdate(record.id!);
+          return Future.value(false);
+        } else {
+          return _confirmDelete(context);
+        }
+      },
+      key: ValueKey(record.id),
+      background: Container(
+        color: Colors.green,
+        child: const Align(
+          alignment: Alignment.centerLeft,
+          child: Padding(
+            padding: EdgeInsets.only(left: 10),
+            child: Text('Update', style: TextStyle(color: Colors.white)),
           ),
         ),
-        secondaryBackground: Container(
-          color: Colors.red,
-          child: const Align(
-            alignment: Alignment.centerRight,
-            child: Padding(
-              padding: EdgeInsets.only(right: 10),
-              child: Text(
-                'Delete',
-                style: TextStyle(color: Colors.white),
-              ),
-            ),
+      ),
+      secondaryBackground: Container(
+        color: Colors.red,
+        child: const Align(
+          alignment: Alignment.centerRight,
+          child: Padding(
+            padding: EdgeInsets.only(right: 10),
+            child: Text('Delete', style: TextStyle(color: Colors.white)),
           ),
         ),
-        child: ListTile(
-          contentPadding: const EdgeInsets.all(10),
-          title: Text(
-            record.text,
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          subtitle: Column(
-            children: [
-              MyListItemDetail(
-                label: 'Primary Key',
-                text: record.id.toString(),
-              ),
-              MyListItemDetail(
-                label: 'Integer',
-                text: record.number.toString(),
-              ),
-              MyListItemDetail(
-                label: 'Double',
-                text: record.numeric.toString(),
-              ),
-              MyListItemDetail(
-                label: 'Date',
-                text: record.date.toString(),
-              ),
-              MyListItemDetail(
-                label: 'Boolean',
-                text: record.isChecked.toString(),
-              ),
-              MyListItemDetail(
-                label: 'Blob',
-                text: String.fromCharCodes(record.anything),
-              ),
-            ],
-          ),
+      ),
+      child: ListTile(
+        contentPadding: const EdgeInsets.all(10),
+        title: Text(
+          record.text,
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
-        onDismissed: (direction) {
-          if (direction == DismissDirection.endToStart) {
-            onDelete(record.id!);
-          }
-        });
+        subtitle: Column(
+          children: [
+            MyListItemDetail(label: 'Primary Key', text: record.id.toString()),
+            MyListItemDetail(label: 'Integer', text: record.number.toString()),
+            MyListItemDetail(label: 'Double', text: record.numeric.toString()),
+            MyListItemDetail(label: 'Date', text: record.date.toString()),
+            MyListItemDetail(
+              label: 'Boolean',
+              text: record.isChecked.toString(),
+            ),
+            MyListItemDetail(
+              label: 'Blob',
+              text: String.fromCharCodes(record.anything),
+            ),
+          ],
+        ),
+      ),
+      onDismissed: (direction) {
+        if (direction == DismissDirection.endToStart) {
+          onDelete(record.id!);
+        }
+      },
+    );
   }
 }

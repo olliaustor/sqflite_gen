@@ -30,9 +30,7 @@ class TableToMethodGetAllGenerator {
         .replaceAll(placeholderClassName, statement.toClassName())
         .replaceAll(
           placeholderTableNameConst,
-          TableNameToConstNameConverter().convert(
-            statement.tableName,
-          ),
+          TableNameToConstNameConverter().convert(statement.tableName),
         );
 
     return text;

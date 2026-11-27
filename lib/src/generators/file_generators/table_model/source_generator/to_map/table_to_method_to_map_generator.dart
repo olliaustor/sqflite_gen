@@ -33,10 +33,7 @@ class TableToMethodToMapGenerator {
     final autoIncrementGenerator = ColumnsAutoIncrementAssignmentGenerator();
 
     return content
-        .replaceAll(
-          placeholderAssignments,
-          assignmentGenerator(statement),
-        )
+        .replaceAll(placeholderAssignments, assignmentGenerator(statement))
         .replaceAll(
           placeholderKeyAssignment,
           autoIncrementGenerator(statement),

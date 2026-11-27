@@ -35,9 +35,7 @@ class SqfliteCodeGenerator {
 
     // Now execute all generators resulting in filenames and file content
     final generatorResults = await Future.wait(
-      generators.map(
-        (generator) async => generator.generate(),
-      ),
+      generators.map((generator) async => generator.generate()),
     );
 
     // Write all files here. Any error will be part of the respective file
@@ -78,10 +76,7 @@ class SqfliteCodeGenerator {
   ) async {
     await Future.forEach(
       generatorResults,
-      (generatorResult) => _writeFile(
-        targetPath,
-        generatorResult,
-      ),
+      (generatorResult) => _writeFile(targetPath, generatorResult),
     );
   }
 

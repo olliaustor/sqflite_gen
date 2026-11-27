@@ -1,3 +1,7 @@
+# 0.2.1
+- Bumps packages to latest versions
+- Uses latest Dart SDK (3.14.0)
+
 # 0.2.0
 - Bumps packages to latest versions
 - Fixed several dart analysis issues

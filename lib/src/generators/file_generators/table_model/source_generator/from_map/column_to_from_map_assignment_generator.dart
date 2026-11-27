@@ -33,8 +33,9 @@ class ColumnToFromMapAssignmentGenerator {
     final columnPropertyName = columnDefinition.toFieldName();
     final columnFieldType = columnDefinition.toFieldType().replaceAll('?', '');
 
-    final generator =
-        typeMappings.firstWhere((entry) => entry.key == columnFieldType).value;
+    final generator = typeMappings
+        .firstWhere((entry) => entry.key == columnFieldType)
+        .value;
 
     final sourceValue = generator(statement, columnDefinition);
 

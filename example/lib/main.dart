@@ -3,7 +3,7 @@ import 'dart:typed_data';
 import 'package:example_app/db/database.dart';
 import 'package:example_app/db/db.dart';
 import 'package:example_app/my_list_item.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:uuid/uuid.dart';
 

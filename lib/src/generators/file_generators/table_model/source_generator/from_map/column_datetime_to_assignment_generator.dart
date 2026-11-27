@@ -14,8 +14,10 @@ class ColumnDateTimeToAssignmentGenerator
     CreateTableStatement statement,
     ColumnDefinition columnDefinition,
   ) {
-    final columnPropertyName =
-        ColumnToConstNameGenerator().call(statement, columnDefinition);
+    final columnPropertyName = ColumnToConstNameGenerator().call(
+      statement,
+      columnDefinition,
+    );
 
     return columnDefinition.isNonNullable
         ? _propertyToAssignment(columnPropertyName)

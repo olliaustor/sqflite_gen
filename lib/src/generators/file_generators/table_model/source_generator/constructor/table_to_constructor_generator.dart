@@ -24,14 +24,8 @@ class TableToConstructorGenerator {
     final generator = ColumnsToConstructorParametersGenerator();
 
     final text = content
-        .replaceAll(
-          placeholderClassName,
-          statement.toClassName(),
-        )
-        .replaceAll(
-          placeholderParameters,
-          generator(statement.columns),
-        );
+        .replaceAll(placeholderClassName, statement.toClassName())
+        .replaceAll(placeholderParameters, generator(statement.columns));
 
     return text;
   }

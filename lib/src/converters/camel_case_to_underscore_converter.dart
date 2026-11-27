@@ -5,13 +5,11 @@ import 'package:sqflite_gen/src/converters/converter_base.dart';
 class CamelCaseToUnderscoreConverter extends Converter {
   /// Creates new object
   CamelCaseToUnderscoreConverter() {
-    final list = List.generate(
-      26,
-      (index) => String.fromCharCode(index + 65),
-    );
+    final list = List.generate(26, (index) => String.fromCharCode(index + 65));
 
-    _charMapList =
-        list.map((item) => MapEntry(item, '_${item.toLowerCase()}')).toList();
+    _charMapList = list
+        .map((item) => MapEntry(item, '_${item.toLowerCase()}'))
+        .toList();
   }
 
   late List<MapEntry<String, String>> _charMapList;

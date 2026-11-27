@@ -27,9 +27,6 @@ List<GetTableProvider> _getTableCreates(Database db) {
   String call(List<CreateTableStatement> statements) {
     final generator = ListOfTableProvidersGenerator();
 
-    return content.replaceAll(
-      placeholderCreates,
-      generator(statements),
-    );
+    return content.replaceAll(placeholderCreates, generator(statements));
   }
 }

@@ -16,8 +16,10 @@ class ColumnUint8ListToAssignmentGenerator
     CreateTableStatement statement,
     ColumnDefinition columnDefinition,
   ) {
-    final columnPropertyName =
-        ColumnToConstNameGenerator().call(statement, columnDefinition);
+    final columnPropertyName = ColumnToConstNameGenerator().call(
+      statement,
+      columnDefinition,
+    );
     final assignment = 'map[$columnPropertyName] as Uint8List';
 
     return columnDefinition.isNonNullable ? assignment : '$assignment?';

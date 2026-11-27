@@ -28,9 +28,7 @@ class ColumnNameToConstNameConverter extends Converter {
       startsWithUpperCase: false,
     );
 
-    final columnName = camelCaseFormatter.format(
-      source,
-    );
+    final columnName = camelCaseFormatter.format(source);
 
     final result = '${tableName}Column$columnName';
 

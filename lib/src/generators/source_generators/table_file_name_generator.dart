@@ -36,10 +36,7 @@ class TableFileNameGenerator {
         (includeRelativePath ? targetFilePath : '') + targetFileName;
 
     final fileName = fullFileName
-        .replaceAll(
-          placeholderUnderscoreSqlTableName,
-          statement.toFileName(),
-        )
+        .replaceAll(placeholderUnderscoreSqlTableName, statement.toFileName())
         .replaceAll(placeholderSuffix, suffix);
 
     return fileName;

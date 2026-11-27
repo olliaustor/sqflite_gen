@@ -40,27 +40,16 @@ class TableToMethodDeleteGenerator {
     final text = content
         .replaceAll(
           placeholderTableNameConst,
-          TableNameToConstNameConverter().convert(
-            statement.tableName,
-          ),
+          TableNameToConstNameConverter().convert(statement.tableName),
         )
         .replaceAll(
           placeholderPrimaryColumnFieldName,
-          _getPrimaryColumnNameField(
-            statement,
-          ),
+          _getPrimaryColumnNameField(statement),
         )
-        .replaceAll(
-          placeholderFieldType,
-          _getPrimaryColumnNameType(
-            statement,
-          ),
-        )
+        .replaceAll(placeholderFieldType, _getPrimaryColumnNameType(statement))
         .replaceAll(
           placeholderPrimaryColumnNameConst,
-          _getPrimaryColumnNameConst(
-            statement,
-          ),
+          _getPrimaryColumnNameConst(statement),
         );
 
     return text;
@@ -110,6 +99,6 @@ class TableToMethodDeleteGenerator {
     return primaryKeyColumn == null
         ? 'unknown'
         : ColumnNameToConstNameConverter(statement.tableName)
-            .convert(primaryKeyColumn.columnName);
+              .convert(primaryKeyColumn.columnName);
   }
 }

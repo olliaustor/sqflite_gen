@@ -76,9 +76,7 @@ const String %tableNameCreate% = \'\'\'
       ),
     ];
 
-    final fileContent = content.replaceAllFromList(
-      mapReplacements,
-    );
+    final fileContent = content.replaceAllFromList(mapReplacements);
 
     final fullFileName = TableFileNameGenerator()(
       createTableStatement,

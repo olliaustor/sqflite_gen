@@ -96,30 +96,12 @@ class %className%Provider {
           placeholderConstructor,
           constructorGenerator(createTableStatement),
         )
-        .replaceAll(
-          placeholderCreate,
-          createGenerator(createTableStatement),
-        )
-        .replaceAll(
-          placeholderInsert,
-          insertGenerator(createTableStatement),
-        )
-        .replaceAll(
-          placeholderGet,
-          getGenerator(createTableStatement),
-        )
-        .replaceAll(
-          placeholderGetAll,
-          getAllGenerator(createTableStatement),
-        )
-        .replaceAll(
-          placeholderDelete,
-          deleteGenerator(createTableStatement),
-        )
-        .replaceAll(
-          placeholderUpdate,
-          updateGenerator(createTableStatement),
-        );
+        .replaceAll(placeholderCreate, createGenerator(createTableStatement))
+        .replaceAll(placeholderInsert, insertGenerator(createTableStatement))
+        .replaceAll(placeholderGet, getGenerator(createTableStatement))
+        .replaceAll(placeholderGetAll, getAllGenerator(createTableStatement))
+        .replaceAll(placeholderDelete, deleteGenerator(createTableStatement))
+        .replaceAll(placeholderUpdate, updateGenerator(createTableStatement));
 
     return FileGeneratorResult(
       targetFileName: fullFileName,

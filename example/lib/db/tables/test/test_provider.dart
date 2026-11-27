@@ -1,6 +1,7 @@
-import '../../utils.dart';  
+import '../../utils.dart';
 import 'test_model.dart';
 import 'test_values.dart';
+
 import 'package:sqflite/sqflite.dart';
 
 class TestProvider {
@@ -14,42 +15,46 @@ class TestProvider {
 
   Future<Test> insert(Test test) async {
     final result = await db.insert(testTable, test.toMap());
-    
+
     return test.copyWith(id: Wrapped.value(result));
   }
 
   Future<Test?> get(int id) async {
-    final maps = await db.query(testTable,
+    final maps = await db.query(
+      testTable,
       where: '$testColumnId = ?',
-      whereArgs: [id],);
+      whereArgs: [id],
+    );
 
-    return maps.isEmpty
-      ? null
-      : Test.fromMap(maps.first);
+    return maps.isEmpty ? null : Test.fromMap(maps.first);
   }
 
   Future<List<Test>> getAll() async {
     final maps = await db.query(testTable);
 
     return maps.isEmpty
-      ? []
-      : maps.map((element) => Test.fromMap(element)).toList();
+        ? []
+        : maps.map((element) => Test.fromMap(element)).toList();
   }
 
   Future<bool> delete(int id) async {
-    final result = await db.delete(testTable,
+    final result = await db.delete(
+      testTable,
       where: '$testColumnId = ?',
-      whereArgs: [id],);
-      
-    return result > 0;  
+      whereArgs: [id],
+    );
+
+    return result > 0;
   }
 
   Future<bool> update(Test test) async {
-    final result = await db.update(testTable, test.toMap(),
+    final result = await db.update(
+      testTable,
+      test.toMap(),
       where: '$testColumnId = ?',
-      whereArgs: [test.id],);
-      
-    return result > 0;  
-  }
+      whereArgs: [test.id],
+    );
 
+    return result > 0;
+  }
 }

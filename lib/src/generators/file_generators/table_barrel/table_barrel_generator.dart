@@ -31,19 +31,12 @@ export '%underscoreSqlTableName%_values.dart';
     final fileName = createTableStatement.toFileName();
 
     final mapReplacements = [
-      MapEntry(
-        placeholderUnderscoreSqlTableName,
-        fileName,
-      ),
+      MapEntry(placeholderUnderscoreSqlTableName, fileName),
     ];
 
-    final fullFileName = TableFileNameGenerator()(
-      createTableStatement,
-    );
+    final fullFileName = TableFileNameGenerator()(createTableStatement);
 
-    final fileContent = content.replaceAllFromList(
-      mapReplacements,
-    );
+    final fileContent = content.replaceAllFromList(mapReplacements);
 
     return FileGeneratorResult(
       targetFileName: fullFileName,

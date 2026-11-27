@@ -7,19 +7,15 @@ import 'package:sqlparser/sqlparser.dart';
 /// [ColumnDefinition] extensions
 extension ColumnDefinitionX on ColumnDefinition {
   /// Converts columnName to dart field name
-  String toFieldName() => UnderscoreToCamelCaseConverter(
-        startsWithUpperCase: false,
-      ).convert(
-        columnName,
-      );
+  String toFieldName() =>
+      UnderscoreToCamelCaseConverter(startsWithUpperCase: false)
+          .convert(columnName);
 
   /// Converts typeName to dart specific type
   String toFieldType() {
     final uppercaseTypeName = typeName!.toUpperCase();
     final fieldType = typeMappings.firstWhere(
-      (entry) => uppercaseTypeName.containsAny(
-        entry.value,
-      ),
+      (entry) => uppercaseTypeName.containsAny(entry.value),
     );
 
     return fieldType.key + (isNonNullable ? '' : '?');
@@ -27,21 +23,19 @@ extension ColumnDefinitionX on ColumnDefinition {
 
   /// Returns 'true' when column is defined as primary key, false otherwise
   bool isPrimaryKey() => constraints.any(
-        (c) => c is PrimaryKeyColumn
-        //.toString()
-        //.toUpperCase()
-        //.contains('PRIMARY KEY'),
-        ,
-      );
+    (c) => c is PrimaryKeyColumn,
+    //.toString()
+    //.toUpperCase()
+    //.contains('PRIMARY KEY'),
+  );
 
   /// Returns 'true' when column is defined as auto increment, false otherwise
   bool isAutoIncrement() => constraints.any(
-        (c) => c is PrimaryKeyColumn && c.autoIncrement
-        //.toString()
-        //.toUpperCase()
-        //.contains('AUTOINCREMENT'),
-        ,
-      );
+    (c) => c is PrimaryKeyColumn && c.autoIncrement,
+    //.toString()
+    //.toUpperCase()
+    //.contains('AUTOINCREMENT'),
+  );
 }
 
 /// Type mapping from different database types to dart types
@@ -83,14 +77,10 @@ const List<String> typeNamesString = [
 ];
 
 /// Allowed database types to be mapped to dart [Uint8List]
-const List<String> typeNamesUint8List = [
-  'BLOB',
-];
+const List<String> typeNamesUint8List = ['BLOB'];
 
 /// Allowed database types to be mapped to dart [bool]
-const List<String> typeNamesBool = [
-  'BOOL',
-];
+const List<String> typeNamesBool = ['BOOL'];
 
 /// Allowed database types to be mapped to dart [DateTime]
 const List<String> typeNamesDateTime = ['DATE', 'DATETIME'];

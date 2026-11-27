@@ -1,13 +1,11 @@
 import 'tables/tables.dart';
+
 import 'package:sqflite/sqflite.dart';
 
 typedef GetTableProvider = List<String> Function(int);
 
 Future<Database> openDatabaseWithMigration(String path) async {
-  return openDatabase(path,
-    version: 1,
-    onCreate: _onCreate,
-  );
+  return openDatabase(path, version: 1, onCreate: _onCreate);
 }
 
 Future<void> _onCreate(Database db, int version) async {
@@ -30,5 +28,3 @@ List<GetTableProvider> _getTableCreates(Database db) {
     (int version) => [testTableCreate],
   ];
 }
-
-    

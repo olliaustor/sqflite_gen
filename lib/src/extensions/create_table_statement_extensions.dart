@@ -5,9 +5,9 @@ import 'package:sqlparser/sqlparser.dart';
 /// [CreateTableStatement] extensions
 extension CreateTableStatementX on CreateTableStatement {
   /// Converts table name into source code field name
-  String toFieldName() => UnderscoreToCamelCaseConverter(
-        startsWithUpperCase: false,
-      ).convert(tableName);
+  String toFieldName() =>
+      UnderscoreToCamelCaseConverter(startsWithUpperCase: false)
+          .convert(tableName);
 
   /// Converts table name into source code class name
   String toClassName() => UnderscoreToCamelCaseConverter().convert(tableName);

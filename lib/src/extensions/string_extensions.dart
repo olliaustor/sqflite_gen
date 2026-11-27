@@ -8,10 +8,10 @@ extension StringX on String {
   /// Converts [String] into capitalized words (each word separated by space
   /// starts with uppercase afterwards)
   /// test me NOW -> Test Me Now
-  String toTitleCase() => replaceAll(RegExp(' +'), ' ')
-      .split(' ')
-      .map((str) => str.toCapitalized())
-      .join(' ');
+  String toTitleCase() => replaceAll(
+    RegExp(' +'),
+    ' ',
+  ).split(' ').map((str) => str.toCapitalized()).join(' ');
 
   /// Converts [String] to start with lowercase
   /// TesT -> tesT

@@ -13,17 +13,17 @@ class Test {
     required this.isChecked,
     required this.anything,
   });
-  
-    final int? id;
-    final String text;
-    final int number;
-    final double numeric;
-    final DateTime date;
-    final bool isChecked;
-    final Uint8List anything;
+
+  final int? id;
+  final String text;
+  final int number;
+  final double numeric;
+  final DateTime date;
+  final bool isChecked;
+  final Uint8List anything;
 
   Map<String, Object?> toMap() {
-    var map = <String, Object?> {
+    var map = <String, Object?>{
       testColumnText: text,
       testColumnNumber: number,
       testColumnNumeric: numeric,
@@ -35,16 +35,19 @@ class Test {
     if (id != null) {
       map[testColumnId] = id;
     }
-        
+
     return map;
-  }  
+  }
 
   factory Test.fromMap(Map<String, Object?> map) {
     final id = map[testColumnId] as int?;
     final text = map[testColumnText] as String;
     final number = map[testColumnNumber] as int;
     final numeric = map[testColumnNumeric] as double;
-    final date = DateTime.fromMillisecondsSinceEpoch(map[testColumnDate] as int, isUtc: true,);
+    final date = DateTime.fromMillisecondsSinceEpoch(
+      map[testColumnDate] as int,
+      isUtc: true,
+    );
     final isChecked = intToBool(map[testColumnIsChecked] as int);
     final anything = map[testColumnAnything] as Uint8List;
 
@@ -57,7 +60,7 @@ class Test {
       isChecked: isChecked,
       anything: anything,
     );
-  }  
+  }
 
   Test copyWith({
     Wrapped<int?>? id,
@@ -78,5 +81,4 @@ class Test {
       anything: isNull(anything) ? this.anything : anything!,
     );
   }
-
 }

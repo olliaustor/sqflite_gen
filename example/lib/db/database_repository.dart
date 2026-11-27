@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'database.dart';
+
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -24,4 +25,3 @@ class DatabaseRepository {
     return openDatabaseWithMigration(path);
   }
 }
-    

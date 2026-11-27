@@ -41,10 +41,7 @@ class CreateScriptParser {
     }
 
     final stmt = result.rootNode as CreateTableStatement;
-    final stmtExt = CreateTableStatementExt.from(
-      stmt,
-      sqlScript.trim(),
-    );
+    final stmtExt = CreateTableStatementExt.from(stmt, sqlScript.trim());
 
     return Either.left(stmtExt);
   }

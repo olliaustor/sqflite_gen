@@ -15,8 +15,10 @@ class ColumnDoubleToAssignmentGenerator implements ColumnToAssignmentGenerator {
     CreateTableStatement statement,
     ColumnDefinition columnDefinition,
   ) {
-    final columnPropertyName =
-        ColumnToConstNameGenerator().call(statement, columnDefinition);
+    final columnPropertyName = ColumnToConstNameGenerator().call(
+      statement,
+      columnDefinition,
+    );
     final assignment = 'map[$columnPropertyName] as double';
 
     return columnDefinition.isNonNullable ? assignment : '$assignment?';

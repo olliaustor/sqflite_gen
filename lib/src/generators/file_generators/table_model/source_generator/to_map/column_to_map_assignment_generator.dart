@@ -31,16 +31,18 @@ class ColumnToMapAssignmentGenerator {
     CreateTableStatement statement,
     ColumnDefinition columnDefinition,
   ) {
-    final columnToConstConverter =
-        ColumnNameToConstNameConverter(statement.tableName);
+    final columnToConstConverter = ColumnNameToConstNameConverter(
+      statement.tableName,
+    );
 
     final columnConstName = columnToConstConverter.convert(
       columnDefinition.toFieldName(),
     );
     final columnFieldType = columnDefinition.toFieldType().replaceAll('?', '');
 
-    final generator =
-        typeMappings.firstWhere((entry) => entry.key == columnFieldType).value;
+    final generator = typeMappings
+        .firstWhere((entry) => entry.key == columnFieldType)
+        .value;
 
     final sourceValue = generator(columnDefinition);
 

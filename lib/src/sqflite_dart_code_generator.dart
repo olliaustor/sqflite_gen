@@ -29,6 +29,6 @@ class SqfliteDartCodeGenerator implements Builder {
 
   @override
   Map<String, List<String>> get buildExtensions => {
-        '.sql': ['.foo', '.bar'],
-      };
+    '.sql': ['.foo', '.bar'],
+  };
 }

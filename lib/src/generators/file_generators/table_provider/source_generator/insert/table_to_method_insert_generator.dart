@@ -52,9 +52,7 @@ class TableToMethodInsertGenerator {
         .replaceAll(placeholderReturn, _getReturnStatement(statement))
         .replaceAll(
           placeholderTableNameConst,
-          TableNameToConstNameConverter().convert(
-            statement.tableName,
-          ),
+          TableNameToConstNameConverter().convert(statement.tableName),
         );
 
     return text;

@@ -21,11 +21,7 @@ class CamelCaseFormatter {
         ? camelCased[0].toUpperCase()
         : camelCased[0].toLowerCase();
 
-    final result = camelCased.replaceRange(
-      0,
-      1,
-      firstChar,
-    );
+    final result = camelCased.replaceRange(0, 1, firstChar);
 
     return result;
   }

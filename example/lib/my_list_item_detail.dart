@@ -1,11 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MyListItemDetail extends StatelessWidget {
-  const MyListItemDetail({
-    super.key,
-    required this.label,
-    required this.text,
-  });
+  const MyListItemDetail({super.key, required this.label, required this.text});
 
   final String label;
   final String text;
@@ -14,10 +10,7 @@ class MyListItemDetail extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        IntrinsicWidth(
-          stepWidth: 90,
-          child: Text(label),
-        ),
+        IntrinsicWidth(stepWidth: 90, child: Text(label)),
         Text(text),
       ],
     );

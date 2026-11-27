@@ -58,9 +58,7 @@ Future<void> _onCreate(Database db, int version) async {
 
     final fileContent = content.replaceAll(
       placeholderGetTableCreates,
-      methodGetTableCreates(
-        getValidTableStatements(statements),
-      ),
+      methodGetTableCreates(getValidTableStatements(statements)),
     );
 
     return FileGeneratorResult(

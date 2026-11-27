@@ -13,8 +13,10 @@ class ColumnStringToAssignmentGenerator implements ColumnToAssignmentGenerator {
     CreateTableStatement statement,
     ColumnDefinition columnDefinition,
   ) {
-    final columnPropertyName =
-        ColumnToConstNameGenerator().call(statement, columnDefinition);
+    final columnPropertyName = ColumnToConstNameGenerator().call(
+      statement,
+      columnDefinition,
+    );
     final assignment = 'map[$columnPropertyName] as String';
 
     return columnDefinition.isNonNullable ? assignment : '$assignment?';
